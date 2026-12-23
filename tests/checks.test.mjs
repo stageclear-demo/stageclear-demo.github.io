@@ -44,6 +44,7 @@ test("Friday band passes after the fixes the checks suggest", () => {
   p.fohTargetDbA = 88; p.end = "22:00";
   const r = runAllChecks(p, pack, rules, catalog);
   assert.equal(r.allClear, true, JSON.stringify(r, null, 1));
+  assert.deepEqual([r.mixer.needInputs, r.mixer.inputs], [16, 16]); // 4 line sources into 2 channels frees 2, not 6
 });
 
 test("Thursday talk fails only on the 8 p.m. cut-off", () => {

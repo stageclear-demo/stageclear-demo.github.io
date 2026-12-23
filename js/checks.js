@@ -61,7 +61,12 @@ export function consoleCheck(plan, venue, rentalConsoles = []) {
   }
   let needInputs = plan.inputs.length;
   for (const r of rentalConsoles) {
-    if (r.id === "line_mixer_8") { needInputs -= r.adds_inputs; using.push(r.name); }
+    if (r.id === "line_mixer_8") {
+      // Only line sources can go through it; what comes out still takes channels on the main mixer.
+      const lines = Math.min(plan.inputs.filter((i) => i.line).length, r.line_inputs);
+      needInputs -= Math.max(0, lines - r.main_mixer_channels_used);
+      using.push(r.name);
+    }
   }
   const needPhantom = plan.inputs.filter((i) => i.phantom).length;
   return {

@@ -1,6 +1,7 @@
 // Two sample events (synthetic). The plan lives only in this tab.
 // "private" fields are shown on the page but never returned to the assistant.
 // amps = AC input current at 120 V per unit (rating-plate figure, synthetic), never speaker watts.
+// line = a line-level source, which may go through a line submixer.
 // zone = which kind of venue circuit the item may use: stage, lighting or foh.
 
 export const EVENTS = {
@@ -31,9 +32,9 @@ export const EVENTS = {
       { name: "Tom 1", phantom: false }, { name: "Tom 2", phantom: false },
       { name: "Overhead L", phantom: true }, { name: "Overhead R", phantom: true },
       { name: "Bass DI", phantom: true }, { name: "Guitar 1 mic", phantom: false }, { name: "Guitar 2 mic", phantom: false },
-      { name: "Keys L (DI)", phantom: true }, { name: "Keys R (DI)", phantom: true },
+      { name: "Keys L (DI)", phantom: true, line: true }, { name: "Keys R (DI)", phantom: true, line: true },
       { name: "Lead vocal", phantom: false }, { name: "Vocal 2", phantom: false }, { name: "Vocal 3", phantom: false },
-      { name: "Vocal 4", phantom: false }, { name: "Playback L", phantom: false }, { name: "Playback R", phantom: false },
+      { name: "Vocal 4", phantom: false }, { name: "Playback L", phantom: false, line: true }, { name: "Playback R", phantom: false, line: true },
     ],
   },
   thursday_talk: {
@@ -57,7 +58,7 @@ export const EVENTS = {
     inputs: [
       { name: "Talk mic", phantom: false }, { name: "Vocal 1", phantom: false }, { name: "Vocal 2", phantom: false },
       { name: "Guitar 1 (DI)", phantom: true }, { name: "Guitar 2 (DI)", phantom: true },
-      { name: "Playback L", phantom: false }, { name: "Playback R", phantom: false },
+      { name: "Playback L", phantom: false, line: true }, { name: "Playback R", phantom: false, line: true },
     ],
   },
 };
