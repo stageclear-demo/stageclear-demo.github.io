@@ -28,7 +28,7 @@ class SiteActions {
                 type: "array", maxItems: 12, description: "Each circuit with its breaker rating.",
                 items: { type: "object", additionalProperties: false, required: ["id", "breakerAmps"], properties: { id: { type: "string", maxLength: 4 }, breakerAmps: num("Breaker rating in amps.", { minimum: 1, maximum: 100 }) } },
               },
-              consoleInputs: { type: "integer", minimum: 1, maximum: 128, description: "House mixer inputs." },
+              consoleInputs: { type: "integer", minimum: 1, maximum: 128, description: "Inputs of the venue's own mixer as Cedar Yard published it, never a rented mixer's." },
               permitLimitDbA: num("The venue permit's sound limit in dBA.", { minimum: 40, maximum: 120 }),
               propertyLineM: num("Distance from stage to the property line in metres.", { minimum: 1, maximum: 2000 }),
             },
